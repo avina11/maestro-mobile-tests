@@ -1,0 +1,13 @@
+# Maestro run output
+.maestro/
+*.log
+maestro-report/
+report.xml
+screenshots/
+# Downloaded demo app (download it yourself, see README)
+*.apk
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
