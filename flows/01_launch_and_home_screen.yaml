@@ -1,0 +1,14 @@
+appId: com.saucelabs.mydemoapp.rn
+name: Launch app and check the home screen
+tags:
+  - smoke
+---
+- launchApp:
+    clearState: true
+# Home screen is the product catalog
+- assertVisible: "products screen"
+- assertVisible: "Products"
+- assertVisible: "store item text"
+- assertVisible: "tab bar option catalog"
+- assertVisible: "tab bar option cart"
+- assertVisible: "tab bar option menu"

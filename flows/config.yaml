@@ -1,0 +1,5 @@
+# Maestro workspace config for `maestro test flows/`
+# Runs every top-level flow in this folder. File names start with 01_, 02_, ...
+# so they run in a readable order.
+flows:
+  - "*.yaml"

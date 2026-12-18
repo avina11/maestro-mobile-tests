@@ -1,0 +1,19 @@
+appId: com.saucelabs.mydemoapp.rn
+name: Browse products and open a product page
+tags:
+  - smoke
+---
+- launchApp:
+    clearState: true
+- assertVisible: "products screen"
+# Scroll the catalog a little to browse, then come back to the top
+- scroll
+- scrollUntilVisible:
+    element: "Sauce Labs Backpack"
+    direction: UP
+# Open the first product
+- tapOn: "Sauce Labs Backpack"
+- assertVisible: "product screen"
+- assertVisible: "Sauce Labs Backpack"
+- assertVisible: "product price"
+- assertVisible: "Add To Cart button"

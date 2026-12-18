@@ -1,0 +1,60 @@
+appId: com.saucelabs.mydemoapp.rn
+name: Checkout flow up to the order confirmation screen
+tags:
+  - checkout
+---
+- launchApp:
+    clearState: true
+# 1. Add a product to the cart
+- tapOn: "Sauce Labs Backpack"
+- assertVisible: "product screen"
+- tapOn: "Add To Cart button"
+- tapOn: "tab bar option cart"
+- assertVisible: "cart screen"
+- tapOn: "Proceed To Checkout button"
+
+# 2. The app asks for a login first (not logged in yet)
+- assertVisible: "login screen"
+- tapOn: "Username input field"
+- inputText: "bob@example.com"
+- tapOn: "Password input field"
+- inputText: "10203040"
+- hideKeyboard
+- tapOn: "Login button"
+
+# 3. Shipping address
+- assertVisible: "checkout address screen"
+- tapOn: "Full Name.* input field"
+- inputText: "Rebecca Winter"
+- tapOn: "Address Line 1.* input field"
+- inputText: "Mandorley 112"
+- tapOn: "City.* input field"
+- inputText: "Truro"
+- tapOn: "Zip Code.* input field"
+- inputText: "89750"
+- tapOn: "Country.* input field"
+- inputText: "United Kingdom"
+- hideKeyboard
+- tapOn: "To Payment button"
+
+# 4. Payment
+- assertVisible: "checkout payment screen"
+- tapOn: "Full Name.* input field"
+- inputText: "Rebecca Winter"
+- tapOn: "Card Number.* input field"
+- inputText: "3258126575688789"
+- tapOn: "Expiration Date.* input field"
+- inputText: "0330"
+- tapOn: "Security Code.* input field"
+- inputText: "123"
+- hideKeyboard
+- tapOn: "Review Order button"
+
+# 5. Review and place the order
+- assertVisible: "checkout review order screen"
+- tapOn: "Place Order button"
+
+# 6. Order confirmation
+- assertVisible: "checkout complete screen"
+- assertVisible: "Checkout Complete"
+- assertVisible: "Thank you for your order"

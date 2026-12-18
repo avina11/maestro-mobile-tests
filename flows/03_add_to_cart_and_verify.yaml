@@ -1,0 +1,16 @@
+appId: com.saucelabs.mydemoapp.rn
+name: Add a product to the cart and verify the cart
+tags:
+  - cart
+---
+- launchApp:
+    clearState: true
+- tapOn: "Sauce Labs Backpack"
+- assertVisible: "product screen"
+- tapOn: "Add To Cart button"
+# Open the cart from the tab bar
+- tapOn: "tab bar option cart"
+- assertVisible: "cart screen"
+- assertVisible: "My Cart"
+- assertVisible: "Sauce Labs Backpack"
+- assertVisible: "Proceed To Checkout button"
